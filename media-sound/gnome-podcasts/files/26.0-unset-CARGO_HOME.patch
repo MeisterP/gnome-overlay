@@ -1,0 +1,13 @@
+Let cargo use the CARGO_HOME exported by cargo.eclass instead of an
+empty per-build-directory CARGO_HOME. Without this, cargo cannot find
+the offline/vendored-sources config and tries to access crates.io.
+
+--- a/meson.build
++++ b/meson.build
+@@ -77,7 +77,6 @@
+ cargo_home = meson.project_build_root() / 'cargo-home'
+ cargo_target = meson.project_build_root() / 'cargo-target'
+ cargo_env = environment()
+-cargo_env.set('CARGO_HOME', cargo_home)
+ cargo_env.set('CARGO_TARGET_DIR', cargo_target)
+ meson.add_devenv(cargo_env)

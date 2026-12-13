@@ -1,4 +1,4 @@
-# Copyright 2022-2025 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -29,8 +29,10 @@ DEPEND="
 	>=x11-libs/gdk-pixbuf-2.0
 	"
 RDEPEND="${DEPEND}"
+BDEPEND="${DEPEND}
+	dev-util/cargo-vendor-filterer"
 
-PATCHES=( "${FILESDIR}/25.3-unset-CARGO_HOME.patch" )
+PATCHES=( "${FILESDIR}/26.0-unset-CARGO_HOME.patch" )
 
 pkg_postinst() {
 	xdg_pkg_postinst
