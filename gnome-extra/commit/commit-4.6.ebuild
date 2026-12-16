@@ -39,6 +39,8 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=( ${FILESDIR}/fix-paste-readonly-leak.patch )
+
 src_unpack() {
 	default
 	mv "${WORKDIR}"/troll-"${TROLL_COMMIT}"/* "${S}"/troll || die

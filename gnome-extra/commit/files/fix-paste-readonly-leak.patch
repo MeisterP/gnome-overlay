@@ -1,0 +1,31 @@
+--- a/src/editor.js	2026-12-16 10:28:16.849816039 +0100
++++ b/src/editor.js	2026-12-16 10:28:16.860924202 +0100
+@@ -228,6 +228,28 @@
+ 
+   // This is used for select-all
+   buffer.create_mark("comment", comment_iter, false);
++
++  // Copy-pasting within this editor goes through
++  // gtk_text_buffer_real_insert_range(), which copies the tags of the
++  // source range onto the pasted text. Pasting text copied from the
++  // comment area into the message area would therefore freeze the
++  // pasted text: it inherits the read-only tag and can no longer be
++  // typed over, deleted or backspaced (only Ctrl+Z recovers).
++  // See https://github.com/sonnyp/Commit/issues/87
++  // Re-apply the read-only tag to the comment area only, after each
++  // paste, to strip any leaked tags from the pasted text.
++  buffer.connect("paste-done", () => {
++    const commentMark = buffer.get_mark("comment");
++    const commentStart = commentMark
++      ? buffer.get_iter_at_mark(commentMark)
++      : buffer.get_end_iter();
++    buffer.remove_tag(
++      readonlyTag,
++      buffer.get_start_iter(),
++      buffer.get_end_iter(),
++    );
++    buffer.apply_tag(readonlyTag, commentStart, buffer.get_end_iter());
++  });
+ }
+ 
+ function Capitalizer() {
