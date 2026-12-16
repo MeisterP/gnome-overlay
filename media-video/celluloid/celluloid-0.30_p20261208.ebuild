@@ -7,10 +7,10 @@ PYTHON_COMPAT=( python3_{12..14} )
 inherit flag-o-matic gnome2-utils meson python-any-r1 xdg
 
 DESCRIPTION="Simple GTK+ frontend for mpv"
-HOMEPAGE="https://celluloid-player.github.io/"
+HOMEPAGE="https://celluloid-player.github.io/ https://github.com/celluloid-player/celluloid/"
 #SRC_URI="https://github.com/celluloid-player/celluloid/releases/download/v${PV}/${P}.tar.xz"
 
-MY_COMMIT="ccb4cef9718bedbebe15f7039b6a9a49bf001c74"
+MY_COMMIT="09df578676862ea26f242e12d773ca5b6b6353a9"
 SRC_URI="https://github.com/celluloid-player/celluloid/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/celluloid-${MY_COMMIT}"
 
